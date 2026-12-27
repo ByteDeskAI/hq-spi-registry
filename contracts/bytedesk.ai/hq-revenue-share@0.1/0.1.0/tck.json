@@ -1,0 +1,131 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-revenue-share@0.1",
+  "version": "0.1.0",
+  "summary": "Reference examples for hq-revenue-share",
+  "requiredFeatures": [
+    "allocate"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "allocate",
+      "params": {
+        "orderRef": "test-order",
+        "amountMinor": 10000,
+        "currency": "USD",
+        "termsRef": "test-half"
+      },
+      "result": {
+        "leadMinor": 5000,
+        "partnerMinor": 5000,
+        "feeMinor": 0,
+        "currency": "USD"
+      },
+      "expectOk": true
+    },
+    {
+      "id": "example-1",
+      "op": "allocate",
+      "params": {
+        "orderRef": "test-order",
+        "amountMinor": 9999,
+        "currency": "USD",
+        "termsRef": "test-half"
+      },
+      "result": {
+        "leadMinor": 5000,
+        "partnerMinor": 4999,
+        "feeMinor": 0,
+        "currency": "USD"
+      },
+      "expectOk": true
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "title": "Reference 0",
+      "op": "allocate",
+      "params": {
+        "orderRef": "test-order",
+        "amountMinor": 10000,
+        "currency": "USD",
+        "termsRef": "test-half"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "leadMinor",
+          "enum": [
+            5000
+          ]
+        },
+        {
+          "path": "partnerMinor",
+          "enum": [
+            5000
+          ]
+        },
+        {
+          "path": "feeMinor",
+          "enum": [
+            0
+          ]
+        },
+        {
+          "path": "currency",
+          "enum": [
+            "USD"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-1",
+      "title": "Reference 1",
+      "op": "allocate",
+      "params": {
+        "orderRef": "test-order",
+        "amountMinor": 9999,
+        "currency": "USD",
+        "termsRef": "test-half"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "leadMinor",
+          "enum": [
+            5000
+          ]
+        },
+        {
+          "path": "partnerMinor",
+          "enum": [
+            4999
+          ]
+        },
+        {
+          "path": "feeMinor",
+          "enum": [
+            0
+          ]
+        },
+        {
+          "path": "currency",
+          "enum": [
+            "USD"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "title": "Reject unsupported operation",
+      "op": "__invalid__",
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

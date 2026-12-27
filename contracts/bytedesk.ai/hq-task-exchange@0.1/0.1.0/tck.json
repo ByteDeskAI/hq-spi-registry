@@ -1,0 +1,121 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-task-exchange@0.1",
+  "version": "0.1.0",
+  "summary": "Reference examples for hq-task-exchange",
+  "requiredFeatures": [
+    "translate"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "translate",
+      "params": {
+        "taskRef": "test-proof",
+        "revision": 4,
+        "grantRef": "test-scope",
+        "eventRef": "test-event",
+        "phase": "request"
+      },
+      "result": {
+        "envelopeRef": "test-redacted-brief",
+        "correlationRef": "test-thread",
+        "revision": 4
+      },
+      "expectOk": true
+    },
+    {
+      "id": "example-1",
+      "op": "translate",
+      "params": {
+        "taskRef": "test-proof",
+        "revision": 4,
+        "grantRef": "test-scope",
+        "eventRef": "test-event",
+        "phase": "question"
+      },
+      "result": {
+        "envelopeRef": "test-size-question",
+        "correlationRef": "test-thread",
+        "revision": 4
+      },
+      "expectOk": true
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "title": "Reference 0",
+      "op": "translate",
+      "params": {
+        "taskRef": "test-proof",
+        "revision": 4,
+        "grantRef": "test-scope",
+        "eventRef": "test-event",
+        "phase": "request"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "envelopeRef",
+          "enum": [
+            "test-redacted-brief"
+          ]
+        },
+        {
+          "path": "correlationRef",
+          "enum": [
+            "test-thread"
+          ]
+        },
+        {
+          "path": "revision",
+          "enum": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-1",
+      "title": "Reference 1",
+      "op": "translate",
+      "params": {
+        "taskRef": "test-proof",
+        "revision": 4,
+        "grantRef": "test-scope",
+        "eventRef": "test-event",
+        "phase": "question"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "envelopeRef",
+          "enum": [
+            "test-size-question"
+          ]
+        },
+        {
+          "path": "correlationRef",
+          "enum": [
+            "test-thread"
+          ]
+        },
+        {
+          "path": "revision",
+          "enum": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "title": "Reject unsupported operation",
+      "op": "__invalid__",
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

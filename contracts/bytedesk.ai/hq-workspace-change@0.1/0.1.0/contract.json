@@ -1,0 +1,90 @@
+{
+  "id": "bytedesk.ai/hq-workspace-change@0.1",
+  "version": "0.1.0",
+  "name": "hq-workspace-change",
+  "summary": "Prepare an edit against one revision for human review. Only the authorized host submits it with current credentials.",
+  "namespace": "domain",
+  "spiVersion": "0.2",
+  "cardinality": "singleton",
+  "failMode": "fail-closed",
+  "tags": [
+    "hq-workspace-change"
+  ],
+  "supportedTransports": [
+    "injected",
+    "ipc"
+  ],
+  "features": {
+    "required": [
+      "prepare"
+    ],
+    "optional": []
+  },
+  "operations": {
+    "prepare": {
+      "required": true,
+      "summary": "Prepare an edit against one revision for human review. Only the authorized host submits it with current credentials.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "itemRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "proposalRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "itemRef",
+          "proposalRef",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "diffRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "state": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "enum": [
+              "review",
+              "conflict",
+              "denied"
+            ]
+          }
+        },
+        "required": [
+          "diffRef",
+          "revision",
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "events": [],
+  "owner": "bytedesk.ai",
+  "status": "experimental",
+  "allowWorkspaceStatic": false
+}

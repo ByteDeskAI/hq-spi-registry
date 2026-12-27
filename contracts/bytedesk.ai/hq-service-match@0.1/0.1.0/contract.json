@@ -1,0 +1,95 @@
+{
+  "id": "bytedesk.ai/hq-service-match@0.1",
+  "version": "0.1.0",
+  "name": "hq-service-match",
+  "summary": "Rank an eligible set for the requested skill. The host verifies the returned offer, audience and currency before use.",
+  "namespace": "domain",
+  "spiVersion": "0.2",
+  "cardinality": "singleton",
+  "failMode": "fail-closed",
+  "tags": [
+    "hq-service-match"
+  ],
+  "supportedTransports": [
+    "injected",
+    "ipc"
+  ],
+  "features": {
+    "required": [
+      "match"
+    ],
+    "optional": []
+  },
+  "operations": {
+    "match": {
+      "required": true,
+      "summary": "Rank an eligible set for the requested skill. The host verifies the returned offer, audience and currency before use.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "requestRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "enum": [
+              "building",
+              "city",
+              "district",
+              "world"
+            ]
+          },
+          "skill": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "requestRef",
+          "scope",
+          "skill"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "enum": [
+              "matched",
+              "none"
+            ]
+          },
+          "offerRef": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 160
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "decision",
+          "offerRef",
+          "revision"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "events": [],
+  "owner": "bytedesk.ai",
+  "status": "experimental",
+  "allowWorkspaceStatic": false
+}

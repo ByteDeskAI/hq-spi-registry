@@ -1,0 +1,113 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-workspace-change@0.1",
+  "version": "0.1.0",
+  "summary": "Reference examples for hq-workspace-change",
+  "requiredFeatures": [
+    "prepare"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "prepare",
+      "params": {
+        "itemRef": "test-document",
+        "revision": 3,
+        "proposalRef": "test-rewrite"
+      },
+      "result": {
+        "diffRef": "test-diff",
+        "revision": 3,
+        "state": "review"
+      },
+      "expectOk": true
+    },
+    {
+      "id": "example-1",
+      "op": "prepare",
+      "params": {
+        "itemRef": "test-document",
+        "revision": 1,
+        "proposalRef": "test-rewrite"
+      },
+      "result": {
+        "diffRef": "test-unavailable",
+        "revision": 3,
+        "state": "conflict"
+      },
+      "expectOk": true
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "title": "Reference 0",
+      "op": "prepare",
+      "params": {
+        "itemRef": "test-document",
+        "revision": 3,
+        "proposalRef": "test-rewrite"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "diffRef",
+          "enum": [
+            "test-diff"
+          ]
+        },
+        {
+          "path": "revision",
+          "enum": [
+            3
+          ]
+        },
+        {
+          "path": "state",
+          "enum": [
+            "review"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-1",
+      "title": "Reference 1",
+      "op": "prepare",
+      "params": {
+        "itemRef": "test-document",
+        "revision": 1,
+        "proposalRef": "test-rewrite"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "diffRef",
+          "enum": [
+            "test-unavailable"
+          ]
+        },
+        {
+          "path": "revision",
+          "enum": [
+            3
+          ]
+        },
+        {
+          "path": "state",
+          "enum": [
+            "conflict"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "title": "Reject unsupported operation",
+      "op": "__invalid__",
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

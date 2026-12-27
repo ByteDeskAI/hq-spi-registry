@@ -1,0 +1,131 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-scene-part@0.1",
+  "version": "0.1.0",
+  "summary": "Reference examples for hq-scene-part",
+  "requiredFeatures": [
+    "resolve"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "resolve",
+      "params": {
+        "objectRef": "test-wall",
+        "quality": "high",
+        "anchorRef": "test-mount"
+      },
+      "result": {
+        "assetRef": "test-high",
+        "lightingRef": "test-baked-wall",
+        "boundsRef": "test-bounds",
+        "hitTargetRef": "test-hit",
+        "fallbackRef": "test-poster",
+        "label": "Review wall"
+      },
+      "expectOk": true
+    },
+    {
+      "id": "example-1",
+      "op": "resolve",
+      "params": {
+        "objectRef": "test-wall",
+        "quality": "poster",
+        "anchorRef": "test-mount"
+      },
+      "result": {
+        "assetRef": "test-poster",
+        "lightingRef": "test-baked-wall",
+        "boundsRef": "test-bounds",
+        "hitTargetRef": "test-hit",
+        "fallbackRef": "test-poster",
+        "label": "Review wall"
+      },
+      "expectOk": true
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "title": "Reference 0",
+      "op": "resolve",
+      "params": {
+        "objectRef": "test-wall",
+        "quality": "high",
+        "anchorRef": "test-mount"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "lightingRef",
+          "enum": [
+            "test-baked-wall"
+          ]
+        },
+        {
+          "path": "boundsRef",
+          "enum": [
+            "test-bounds"
+          ]
+        },
+        {
+          "path": "hitTargetRef",
+          "enum": [
+            "test-hit"
+          ]
+        },
+        {
+          "path": "fallbackRef",
+          "enum": [
+            "test-poster"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-1",
+      "title": "Reference 1",
+      "op": "resolve",
+      "params": {
+        "objectRef": "test-wall",
+        "quality": "poster",
+        "anchorRef": "test-mount"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "lightingRef",
+          "enum": [
+            "test-baked-wall"
+          ]
+        },
+        {
+          "path": "boundsRef",
+          "enum": [
+            "test-bounds"
+          ]
+        },
+        {
+          "path": "hitTargetRef",
+          "enum": [
+            "test-hit"
+          ]
+        },
+        {
+          "path": "fallbackRef",
+          "enum": [
+            "test-poster"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "title": "Reject unsupported operation",
+      "op": "__invalid__",
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

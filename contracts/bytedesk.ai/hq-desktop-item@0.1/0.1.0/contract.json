@@ -1,0 +1,106 @@
+{
+  "id": "bytedesk.ai/hq-desktop-item@0.1",
+  "version": "0.1.0",
+  "name": "hq-desktop-item",
+  "summary": "Contribute an authorized app command, panel or other native desktop element to a named slot.",
+  "namespace": "domain",
+  "spiVersion": "0.2",
+  "cardinality": "singleton",
+  "failMode": "fail-closed",
+  "tags": [
+    "hq-desktop-item"
+  ],
+  "supportedTransports": [
+    "injected",
+    "ipc"
+  ],
+  "features": {
+    "required": [
+      "contribute"
+    ],
+    "optional": []
+  },
+  "operations": {
+    "contribute": {
+      "required": true,
+      "summary": "Contribute an authorized app command, panel or other native desktop element to a named slot.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "layout": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "enum": [
+              "compact",
+              "wide"
+            ]
+          },
+          "objectRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "slot": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "enum": [
+              "inspector",
+              "dock",
+              "menu",
+              "launcher",
+              "panel",
+              "window",
+              "search",
+              "drop",
+              "shortcut"
+            ]
+          }
+        },
+        "required": [
+          "layout",
+          "objectRef",
+          "slot"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "commandRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "viewRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "commandRef",
+          "priority",
+          "title",
+          "viewRef"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "events": [],
+  "owner": "bytedesk.ai",
+  "status": "experimental",
+  "allowWorkspaceStatic": false
+}

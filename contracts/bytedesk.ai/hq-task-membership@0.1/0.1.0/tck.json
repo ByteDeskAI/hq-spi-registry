@@ -1,0 +1,67 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-task-membership@0.1",
+  "version": "0.1.0",
+  "summary": "Reference examples for hq-task-membership",
+  "requiredFeatures": [
+    "select"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "select",
+      "params": {
+        "taskRef": "test-task",
+        "buildingRef": "test-studio",
+        "revision": 2
+      },
+      "result": {
+        "rosterRef": "test-designers",
+        "threadRef": "test-private",
+        "revision": 2
+      },
+      "expectOk": true
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "title": "Reference 0",
+      "op": "select",
+      "params": {
+        "taskRef": "test-task",
+        "buildingRef": "test-studio",
+        "revision": 2
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "rosterRef",
+          "enum": [
+            "test-designers"
+          ]
+        },
+        {
+          "path": "threadRef",
+          "enum": [
+            "test-private"
+          ]
+        },
+        {
+          "path": "revision",
+          "enum": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "title": "Reject unsupported operation",
+      "op": "__invalid__",
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

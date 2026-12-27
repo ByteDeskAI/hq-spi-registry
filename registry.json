@@ -1,0 +1,8 @@
+{
+  "spiVersion": "0.2",
+  "catalogVersion": "0.1.0",
+  "domain": "bytedesk.ai",
+  "registryId": "bytedeskai-hq",
+  "name": "ByteDeskAI Harness SPI Registry",
+  "baseUrl": "https://spi.bytedesk.ai"
+}

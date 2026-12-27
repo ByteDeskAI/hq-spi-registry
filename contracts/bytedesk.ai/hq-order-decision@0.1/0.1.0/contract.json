@@ -1,0 +1,94 @@
+{
+  "id": "bytedesk.ai/hq-order-decision@0.1",
+  "version": "0.1.0",
+  "name": "hq-order-decision",
+  "summary": "Prepare the review of one exact version. HQ verifies the human action and enforces the approved service workflow.",
+  "namespace": "domain",
+  "spiVersion": "0.2",
+  "cardinality": "singleton",
+  "failMode": "fail-closed",
+  "tags": [
+    "hq-order-decision"
+  ],
+  "supportedTransports": [
+    "injected",
+    "ipc"
+  ],
+  "features": {
+    "required": [
+      "prepare"
+    ],
+    "optional": []
+  },
+  "operations": {
+    "prepare": {
+      "required": true,
+      "summary": "Prepare the review of one exact version. HQ verifies the human action and enforces the approved service workflow.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "intent": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "enum": [
+              "send-price",
+              "approve-change",
+              "decline",
+              "stop",
+              "publish",
+              "purchase",
+              "send-version"
+            ]
+          },
+          "orderRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "intent",
+          "orderRef",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "reviewRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "versionRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "reviewRef",
+          "summary",
+          "versionRef"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "events": [],
+  "owner": "bytedesk.ai",
+  "status": "experimental",
+  "allowWorkspaceStatic": false
+}

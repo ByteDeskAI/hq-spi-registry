@@ -1,0 +1,74 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-order-team@0.1",
+  "version": "0.1.0",
+  "summary": "Reference examples for hq-order-team",
+  "requiredFeatures": [
+    "propose"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "propose",
+      "params": {
+        "orderRef": "test-order",
+        "requirementsRef": "test-brief",
+        "revision": 3
+      },
+      "result": {
+        "leadRef": "test-design",
+        "assignmentsRef": "test-team",
+        "deadlineRef": "test-schedule",
+        "revision": 3
+      },
+      "expectOk": true
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "title": "Reference 0",
+      "op": "propose",
+      "params": {
+        "orderRef": "test-order",
+        "requirementsRef": "test-brief",
+        "revision": 3
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "leadRef",
+          "enum": [
+            "test-design"
+          ]
+        },
+        {
+          "path": "assignmentsRef",
+          "enum": [
+            "test-team"
+          ]
+        },
+        {
+          "path": "deadlineRef",
+          "enum": [
+            "test-schedule"
+          ]
+        },
+        {
+          "path": "revision",
+          "enum": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "title": "Reject unsupported operation",
+      "op": "__invalid__",
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

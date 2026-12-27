@@ -1,0 +1,67 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-world-layout@0.1",
+  "version": "0.1.0",
+  "summary": "Reference examples for hq-world-layout",
+  "requiredFeatures": [
+    "arrange"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "arrange",
+      "params": {
+        "regionRef": "test-city",
+        "snapshotRef": "test-plots",
+        "revision": 3
+      },
+      "result": {
+        "planRef": "test-layout-3",
+        "revision": 3,
+        "capacity": 48
+      },
+      "expectOk": true
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "title": "Reference 0",
+      "op": "arrange",
+      "params": {
+        "regionRef": "test-city",
+        "snapshotRef": "test-plots",
+        "revision": 3
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "planRef",
+          "enum": [
+            "test-layout-3"
+          ]
+        },
+        {
+          "path": "revision",
+          "enum": [
+            3
+          ]
+        },
+        {
+          "path": "capacity",
+          "enum": [
+            48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "title": "Reject unsupported operation",
+      "op": "__invalid__",
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

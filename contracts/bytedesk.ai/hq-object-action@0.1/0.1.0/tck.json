@@ -1,0 +1,113 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-object-action@0.1",
+  "version": "0.1.0",
+  "summary": "Reference examples for hq-object-action",
+  "requiredFeatures": [
+    "propose"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "propose",
+      "params": {
+        "objectRef": "test-wall",
+        "revision": 4,
+        "gesture": "activate"
+      },
+      "result": {
+        "commandRef": "test-open-proof",
+        "revision": 4,
+        "disposition": "propose"
+      },
+      "expectOk": true
+    },
+    {
+      "id": "example-1",
+      "op": "propose",
+      "params": {
+        "objectRef": "test-wall",
+        "revision": 4,
+        "gesture": "dismiss"
+      },
+      "result": {
+        "commandRef": "test-no-command",
+        "revision": 4,
+        "disposition": "ignore"
+      },
+      "expectOk": true
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "title": "Reference 0",
+      "op": "propose",
+      "params": {
+        "objectRef": "test-wall",
+        "revision": 4,
+        "gesture": "activate"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "commandRef",
+          "enum": [
+            "test-open-proof"
+          ]
+        },
+        {
+          "path": "revision",
+          "enum": [
+            4
+          ]
+        },
+        {
+          "path": "disposition",
+          "enum": [
+            "propose"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-1",
+      "title": "Reference 1",
+      "op": "propose",
+      "params": {
+        "objectRef": "test-wall",
+        "revision": 4,
+        "gesture": "dismiss"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "commandRef",
+          "enum": [
+            "test-no-command"
+          ]
+        },
+        {
+          "path": "revision",
+          "enum": [
+            4
+          ]
+        },
+        {
+          "path": "disposition",
+          "enum": [
+            "ignore"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "title": "Reject unsupported operation",
+      "op": "__invalid__",
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "bytedesk.ai/hq-task-exchange@0.1",
+  "version": "0.1.0",
+  "name": "hq-task-exchange",
+  "summary": "Translate an authenticated, scoped partner task into an A2A or internal envelope. This operation has no send authority.",
+  "namespace": "domain",
+  "spiVersion": "0.2",
+  "cardinality": "singleton",
+  "failMode": "fail-closed",
+  "tags": [
+    "hq-task-exchange"
+  ],
+  "supportedTransports": [
+    "injected",
+    "ipc"
+  ],
+  "features": {
+    "required": [
+      "translate"
+    ],
+    "optional": []
+  },
+  "operations": {
+    "translate": {
+      "required": true,
+      "summary": "Translate an authenticated, scoped partner task into an A2A or internal envelope. This operation has no send authority.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "eventRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "grantRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "phase": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "enum": [
+              "request",
+              "question",
+              "answer",
+              "result",
+              "cancel",
+              "decline"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "taskRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "eventRef",
+          "grantRef",
+          "phase",
+          "revision",
+          "taskRef"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "correlationRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "envelopeRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "correlationRef",
+          "envelopeRef",
+          "revision"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "events": [],
+  "owner": "bytedesk.ai",
+  "status": "experimental",
+  "allowWorkspaceStatic": false
+}

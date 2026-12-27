@@ -1,0 +1,84 @@
+{
+  "id": "bytedesk.ai/hq-social-inquiry@0.1",
+  "version": "0.1.0",
+  "name": "hq-social-inquiry",
+  "summary": "Translate an authorized social event into a proposed private inquiry. The operator controls contact and publication.",
+  "namespace": "domain",
+  "spiVersion": "0.2",
+  "cardinality": "singleton",
+  "failMode": "fail-closed",
+  "tags": [
+    "hq-social-inquiry"
+  ],
+  "supportedTransports": [
+    "injected",
+    "ipc"
+  ],
+  "features": {
+    "required": [
+      "normalize"
+    ],
+    "optional": []
+  },
+  "operations": {
+    "normalize": {
+      "required": true,
+      "summary": "Translate an authorized social event into a proposed private inquiry. The operator controls contact and publication.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channelRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "consentRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "providerEventRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "channelRef",
+          "consentRef",
+          "providerEventRef"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "enum": [
+              "draft",
+              "hold",
+              "ignore"
+            ]
+          },
+          "inquiryRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "decision",
+          "inquiryRef"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "events": [],
+  "owner": "bytedesk.ai",
+  "status": "experimental",
+  "allowWorkspaceStatic": false
+}

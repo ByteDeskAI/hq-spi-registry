@@ -1,0 +1,113 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-scene-motion@0.1",
+  "version": "0.1.0",
+  "summary": "Reference examples for hq-scene-motion",
+  "requiredFeatures": [
+    "animate"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "animate",
+      "params": {
+        "actorRef": "test-pilot",
+        "cue": "arrive",
+        "reducedMotion": false
+      },
+      "result": {
+        "clipRef": "test-walk",
+        "durationMs": 800,
+        "caption": "Pilot arrived"
+      },
+      "expectOk": true
+    },
+    {
+      "id": "example-1",
+      "op": "animate",
+      "params": {
+        "actorRef": "test-pilot",
+        "cue": "arrive",
+        "reducedMotion": true
+      },
+      "result": {
+        "clipRef": "test-still",
+        "durationMs": 0,
+        "caption": "Pilot arrived"
+      },
+      "expectOk": true
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "title": "Reference 0",
+      "op": "animate",
+      "params": {
+        "actorRef": "test-pilot",
+        "cue": "arrive",
+        "reducedMotion": false
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "clipRef",
+          "enum": [
+            "test-walk"
+          ]
+        },
+        {
+          "path": "durationMs",
+          "enum": [
+            800
+          ]
+        },
+        {
+          "path": "caption",
+          "enum": [
+            "Pilot arrived"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-1",
+      "title": "Reference 1",
+      "op": "animate",
+      "params": {
+        "actorRef": "test-pilot",
+        "cue": "arrive",
+        "reducedMotion": true
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "clipRef",
+          "enum": [
+            "test-still"
+          ]
+        },
+        {
+          "path": "durationMs",
+          "enum": [
+            0
+          ]
+        },
+        {
+          "path": "caption",
+          "enum": [
+            "Pilot arrived"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "title": "Reject unsupported operation",
+      "op": "__invalid__",
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

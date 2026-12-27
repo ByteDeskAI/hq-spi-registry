@@ -1,0 +1,99 @@
+{
+  "id": "bytedesk.ai/hq-revenue-share@0.1",
+  "version": "0.1.0",
+  "name": "hq-revenue-share",
+  "summary": "Calculate a proposed allocation in integer minor units. The authority checks currency and totals. No money moves.",
+  "namespace": "domain",
+  "spiVersion": "0.2",
+  "cardinality": "singleton",
+  "failMode": "fail-closed",
+  "tags": [
+    "hq-revenue-share"
+  ],
+  "supportedTransports": [
+    "injected",
+    "ipc"
+  ],
+  "features": {
+    "required": [
+      "allocate"
+    ],
+    "optional": []
+  },
+  "operations": {
+    "allocate": {
+      "required": true,
+      "summary": "Calculate a proposed allocation in integer minor units. The authority checks currency and totals. No money moves.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "amountMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "pattern": "^[A-Z]{3}$"
+          },
+          "orderRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "termsRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "amountMinor",
+          "currency",
+          "orderRef",
+          "termsRef"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3,
+            "pattern": "^[A-Z]{3}$"
+          },
+          "feeMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "leadMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "partnerMinor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "currency",
+          "feeMinor",
+          "leadMinor",
+          "partnerMinor"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "events": [],
+  "owner": "bytedesk.ai",
+  "status": "experimental",
+  "allowWorkspaceStatic": false
+}

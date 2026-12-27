@@ -1,0 +1,127 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-desktop-item@0.1",
+  "version": "0.1.0",
+  "summary": "Reference examples for hq-desktop-item",
+  "requiredFeatures": [
+    "contribute"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "contribute",
+      "params": {
+        "objectRef": "test-order",
+        "slot": "inspector",
+        "layout": "compact"
+      },
+      "result": {
+        "title": "Proof review",
+        "viewRef": "test-inspector",
+        "commandRef": "test-open-proof",
+        "priority": 5
+      },
+      "expectOk": true
+    },
+    {
+      "id": "example-1",
+      "op": "contribute",
+      "params": {
+        "objectRef": "test-order",
+        "slot": "launcher",
+        "layout": "compact"
+      },
+      "result": {
+        "title": "Proof review",
+        "viewRef": "test-launcher",
+        "commandRef": "test-open-proof",
+        "priority": 5
+      },
+      "expectOk": true
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "title": "Reference 0",
+      "op": "contribute",
+      "params": {
+        "objectRef": "test-order",
+        "slot": "inspector",
+        "layout": "compact"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "title",
+          "enum": [
+            "Proof review"
+          ]
+        },
+        {
+          "path": "viewRef",
+          "enum": [
+            "test-inspector"
+          ]
+        },
+        {
+          "path": "commandRef",
+          "enum": [
+            "test-open-proof"
+          ]
+        },
+        {
+          "path": "priority",
+          "enum": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-1",
+      "title": "Reference 1",
+      "op": "contribute",
+      "params": {
+        "objectRef": "test-order",
+        "slot": "launcher",
+        "layout": "compact"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "title",
+          "enum": [
+            "Proof review"
+          ]
+        },
+        {
+          "path": "viewRef",
+          "enum": [
+            "test-launcher"
+          ]
+        },
+        {
+          "path": "commandRef",
+          "enum": [
+            "test-open-proof"
+          ]
+        },
+        {
+          "path": "priority",
+          "enum": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "title": "Reject unsupported operation",
+      "op": "__invalid__",
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

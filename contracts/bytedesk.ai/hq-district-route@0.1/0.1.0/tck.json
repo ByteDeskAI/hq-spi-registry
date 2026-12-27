@@ -1,0 +1,121 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-district-route@0.1",
+  "version": "0.1.0",
+  "summary": "Reference examples for hq-district-route",
+  "requiredFeatures": [
+    "resolve"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "resolve",
+      "params": {
+        "originRef": "test-city-a",
+        "destinationRef": "test-city-b",
+        "offerRef": "test-press",
+        "policyRevision": 3,
+        "hopsRemaining": 2
+      },
+      "result": {
+        "decision": "route",
+        "pathRef": "test-direct",
+        "ttlSeconds": 30
+      },
+      "expectOk": true
+    },
+    {
+      "id": "example-1",
+      "op": "resolve",
+      "params": {
+        "originRef": "test-city-a",
+        "destinationRef": "test-city-c",
+        "offerRef": "test-press",
+        "policyRevision": 3,
+        "hopsRemaining": 2
+      },
+      "result": {
+        "decision": "deny",
+        "pathRef": "test-no-route",
+        "ttlSeconds": 0
+      },
+      "expectOk": true
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "title": "Reference 0",
+      "op": "resolve",
+      "params": {
+        "originRef": "test-city-a",
+        "destinationRef": "test-city-b",
+        "offerRef": "test-press",
+        "policyRevision": 3,
+        "hopsRemaining": 2
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "decision",
+          "enum": [
+            "route"
+          ]
+        },
+        {
+          "path": "pathRef",
+          "enum": [
+            "test-direct"
+          ]
+        },
+        {
+          "path": "ttlSeconds",
+          "enum": [
+            30
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-1",
+      "title": "Reference 1",
+      "op": "resolve",
+      "params": {
+        "originRef": "test-city-a",
+        "destinationRef": "test-city-c",
+        "offerRef": "test-press",
+        "policyRevision": 3,
+        "hopsRemaining": 2
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "decision",
+          "enum": [
+            "deny"
+          ]
+        },
+        {
+          "path": "pathRef",
+          "enum": [
+            "test-no-route"
+          ]
+        },
+        {
+          "path": "ttlSeconds",
+          "enum": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "title": "Reject unsupported operation",
+      "op": "__invalid__",
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

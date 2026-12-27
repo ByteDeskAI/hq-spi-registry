@@ -1,0 +1,90 @@
+{
+  "id": "bytedesk.ai/hq-scope-check@0.1",
+  "version": "0.1.0",
+  "name": "hq-scope-check",
+  "summary": "Return a supplemental restriction. A provider can prevent an action or ask for review. It cannot grant a privilege.",
+  "namespace": "domain",
+  "spiVersion": "0.2",
+  "cardinality": "singleton",
+  "failMode": "fail-closed",
+  "tags": [
+    "hq-scope-check"
+  ],
+  "supportedTransports": [
+    "injected",
+    "ipc"
+  ],
+  "features": {
+    "required": [
+      "review"
+    ],
+    "optional": []
+  },
+  "operations": {
+    "review": {
+      "required": true,
+      "summary": "Return a supplemental restriction. A provider can prevent an action or ask for review. It cannot grant a privilege.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "actionRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "objectRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "policyRevision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "actionRef",
+          "actorRef",
+          "objectRef",
+          "policyRevision"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "enum": [
+              "continue",
+              "review",
+              "deny"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "outcome",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "events": [],
+  "owner": "bytedesk.ai",
+  "status": "experimental",
+  "allowWorkspaceStatic": false
+}

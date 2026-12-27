@@ -1,0 +1,105 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-object-view@0.1",
+  "version": "0.1.0",
+  "summary": "Reference examples for hq-object-view",
+  "requiredFeatures": [
+    "describe"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "describe",
+      "params": {
+        "objectRef": "test-wall",
+        "surface": "scene",
+        "version": 4
+      },
+      "result": {
+        "label": "Review proof",
+        "assetRef": "test-panel",
+        "actionRef": "open-proof",
+        "fallback": "Open the proof",
+        "version": 4
+      },
+      "expectOk": true
+    },
+    {
+      "id": "example-1",
+      "op": "describe",
+      "params": {
+        "objectRef": "test-wall",
+        "surface": "desktop",
+        "version": 4
+      },
+      "result": {
+        "label": "Review proof",
+        "assetRef": "test-card",
+        "actionRef": "open-proof",
+        "fallback": "Open the proof",
+        "version": 4
+      },
+      "expectOk": true
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "title": "Reference 0",
+      "op": "describe",
+      "params": {
+        "objectRef": "test-wall",
+        "surface": "scene",
+        "version": 4
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "actionRef",
+          "enum": [
+            "open-proof"
+          ]
+        },
+        {
+          "path": "version",
+          "enum": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-1",
+      "title": "Reference 1",
+      "op": "describe",
+      "params": {
+        "objectRef": "test-wall",
+        "surface": "desktop",
+        "version": 4
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "actionRef",
+          "enum": [
+            "open-proof"
+          ]
+        },
+        {
+          "path": "version",
+          "enum": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "title": "Reject unsupported operation",
+      "op": "__invalid__",
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

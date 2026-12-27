@@ -1,0 +1,117 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-placement@0.1",
+  "version": "0.1.0",
+  "summary": "Reference examples for hq-placement",
+  "requiredFeatures": [
+    "locate"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "locate",
+      "params": {
+        "parentRef": "test-room",
+        "childRef": "test-wall",
+        "slotRef": "test-east",
+        "revision": 2
+      },
+      "result": {
+        "anchorRef": "test-mount",
+        "positionRef": "test-layout",
+        "fits": true
+      },
+      "expectOk": true
+    },
+    {
+      "id": "example-1",
+      "op": "locate",
+      "params": {
+        "parentRef": "test-room",
+        "childRef": "test-wall",
+        "slotRef": "test-exit",
+        "revision": 2
+      },
+      "result": {
+        "anchorRef": "test-blocked",
+        "positionRef": "test-layout",
+        "fits": false
+      },
+      "expectOk": true
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "title": "Reference 0",
+      "op": "locate",
+      "params": {
+        "parentRef": "test-room",
+        "childRef": "test-wall",
+        "slotRef": "test-east",
+        "revision": 2
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "anchorRef",
+          "enum": [
+            "test-mount"
+          ]
+        },
+        {
+          "path": "positionRef",
+          "enum": [
+            "test-layout"
+          ]
+        },
+        {
+          "path": "fits",
+          "enum": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-1",
+      "title": "Reference 1",
+      "op": "locate",
+      "params": {
+        "parentRef": "test-room",
+        "childRef": "test-wall",
+        "slotRef": "test-exit",
+        "revision": 2
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "anchorRef",
+          "enum": [
+            "test-blocked"
+          ]
+        },
+        {
+          "path": "positionRef",
+          "enum": [
+            "test-layout"
+          ]
+        },
+        {
+          "path": "fits",
+          "enum": [
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "title": "Reject unsupported operation",
+      "op": "__invalid__",
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}
