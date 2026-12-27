@@ -1,0 +1,113 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-order-decision@0.1",
+  "version": "0.1.0",
+  "summary": "Reference examples for hq-order-decision",
+  "requiredFeatures": [
+    "prepare"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "prepare",
+      "params": {
+        "orderRef": "test-order",
+        "revision": 3,
+        "intent": "send-price"
+      },
+      "result": {
+        "reviewRef": "test-quote",
+        "versionRef": "test-rev-3",
+        "summary": "Review the price"
+      },
+      "expectOk": true
+    },
+    {
+      "id": "example-1",
+      "op": "prepare",
+      "params": {
+        "orderRef": "test-order",
+        "revision": 3,
+        "intent": "approve-change"
+      },
+      "result": {
+        "reviewRef": "test-change",
+        "versionRef": "test-rev-3",
+        "summary": "Review the change"
+      },
+      "expectOk": true
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "title": "Reference 0",
+      "op": "prepare",
+      "params": {
+        "orderRef": "test-order",
+        "revision": 3,
+        "intent": "send-price"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "reviewRef",
+          "enum": [
+            "test-quote"
+          ]
+        },
+        {
+          "path": "versionRef",
+          "enum": [
+            "test-rev-3"
+          ]
+        },
+        {
+          "path": "summary",
+          "enum": [
+            "Review the price"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-1",
+      "title": "Reference 1",
+      "op": "prepare",
+      "params": {
+        "orderRef": "test-order",
+        "revision": 3,
+        "intent": "approve-change"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "reviewRef",
+          "enum": [
+            "test-change"
+          ]
+        },
+        {
+          "path": "versionRef",
+          "enum": [
+            "test-rev-3"
+          ]
+        },
+        {
+          "path": "summary",
+          "enum": [
+            "Review the change"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "title": "Reject unsupported operation",
+      "op": "__invalid__",
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

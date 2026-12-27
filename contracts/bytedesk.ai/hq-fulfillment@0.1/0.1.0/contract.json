@@ -1,0 +1,99 @@
+{
+  "id": "bytedesk.ai/hq-fulfillment@0.1",
+  "version": "0.1.0",
+  "name": "hq-fulfillment",
+  "summary": "Classify an authenticated supplier receipt against the exact external request. No purchase or duplicate submission.",
+  "namespace": "domain",
+  "spiVersion": "0.2",
+  "cardinality": "singleton",
+  "failMode": "fail-closed",
+  "tags": [
+    "hq-fulfillment"
+  ],
+  "supportedTransports": [
+    "injected",
+    "ipc"
+  ],
+  "features": {
+    "required": [
+      "reconcile"
+    ],
+    "optional": []
+  },
+  "operations": {
+    "reconcile": {
+      "required": true,
+      "summary": "Classify an authenticated supplier receipt against the exact external request. No purchase or duplicate submission.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "orderRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "receiptRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "requestRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "orderRef",
+          "receiptRef",
+          "requestRef",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "state": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "enum": [
+              "unknown",
+              "pending",
+              "shipped",
+              "delivered",
+              "rejected",
+              "duplicate"
+            ]
+          }
+        },
+        "required": [
+          "evidenceRef",
+          "revision",
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "events": [],
+  "owner": "bytedesk.ai",
+  "status": "experimental",
+  "allowWorkspaceStatic": false
+}

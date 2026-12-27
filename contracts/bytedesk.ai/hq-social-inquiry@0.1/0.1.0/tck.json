@@ -1,0 +1,99 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-social-inquiry@0.1",
+  "version": "0.1.0",
+  "summary": "Reference examples for hq-social-inquiry",
+  "requiredFeatures": [
+    "normalize"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "normalize",
+      "params": {
+        "providerEventRef": "test-comment",
+        "channelRef": "test-social",
+        "consentRef": "test-approved"
+      },
+      "result": {
+        "decision": "draft",
+        "inquiryRef": "test-inquiry"
+      },
+      "expectOk": true
+    },
+    {
+      "id": "example-1",
+      "op": "normalize",
+      "params": {
+        "providerEventRef": "test-comment",
+        "channelRef": "test-social",
+        "consentRef": "test-no-consent"
+      },
+      "result": {
+        "decision": "hold",
+        "inquiryRef": "test-redacted"
+      },
+      "expectOk": true
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "title": "Reference 0",
+      "op": "normalize",
+      "params": {
+        "providerEventRef": "test-comment",
+        "channelRef": "test-social",
+        "consentRef": "test-approved"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "decision",
+          "enum": [
+            "draft"
+          ]
+        },
+        {
+          "path": "inquiryRef",
+          "enum": [
+            "test-inquiry"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-1",
+      "title": "Reference 1",
+      "op": "normalize",
+      "params": {
+        "providerEventRef": "test-comment",
+        "channelRef": "test-social",
+        "consentRef": "test-no-consent"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "decision",
+          "enum": [
+            "hold"
+          ]
+        },
+        {
+          "path": "inquiryRef",
+          "enum": [
+            "test-redacted"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "title": "Reject unsupported operation",
+      "op": "__invalid__",
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

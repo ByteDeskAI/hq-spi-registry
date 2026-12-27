@@ -1,0 +1,89 @@
+{
+  "id": "bytedesk.ai/hq-object-migration@0.1",
+  "version": "0.1.0",
+  "name": "hq-object-migration",
+  "summary": "Propose a reversible state migration with a shadow copy. The host validates it before any binding changes.",
+  "namespace": "domain",
+  "spiVersion": "0.2",
+  "cardinality": "singleton",
+  "failMode": "fail-closed",
+  "tags": [
+    "hq-object-migration"
+  ],
+  "supportedTransports": [
+    "injected",
+    "ipc"
+  ],
+  "features": {
+    "required": [
+      "prepare"
+    ],
+    "optional": []
+  },
+  "operations": {
+    "prepare": {
+      "required": true,
+      "summary": "Propose a reversible state migration with a shadow copy. The host validates it before any binding changes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fromRevision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "objectRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "stateRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "toRevision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "fromRevision",
+          "objectRef",
+          "stateRef",
+          "toRevision"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "candidateRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "compatible": {
+            "type": "boolean"
+          },
+          "recoveryRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "candidateRef",
+          "compatible",
+          "recoveryRef"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "events": [],
+  "owner": "bytedesk.ai",
+  "status": "experimental",
+  "allowWorkspaceStatic": false
+}

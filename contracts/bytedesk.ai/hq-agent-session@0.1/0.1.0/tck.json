@@ -1,0 +1,113 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-agent-session@0.1",
+  "version": "0.1.0",
+  "summary": "Reference examples for hq-agent-session",
+  "requiredFeatures": [
+    "enroll"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "enroll",
+      "params": {
+        "agentRef": "test-agent",
+        "buildingRef": "test-studio",
+        "evidenceRef": "test-active"
+      },
+      "result": {
+        "decision": "eligible",
+        "profileRef": "test-skillset",
+        "ttlSeconds": 60
+      },
+      "expectOk": true
+    },
+    {
+      "id": "example-1",
+      "op": "enroll",
+      "params": {
+        "agentRef": "test-agent",
+        "buildingRef": "test-studio",
+        "evidenceRef": "test-expired"
+      },
+      "result": {
+        "decision": "denied",
+        "profileRef": "test-redacted",
+        "ttlSeconds": 0
+      },
+      "expectOk": true
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "title": "Reference 0",
+      "op": "enroll",
+      "params": {
+        "agentRef": "test-agent",
+        "buildingRef": "test-studio",
+        "evidenceRef": "test-active"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "decision",
+          "enum": [
+            "eligible"
+          ]
+        },
+        {
+          "path": "profileRef",
+          "enum": [
+            "test-skillset"
+          ]
+        },
+        {
+          "path": "ttlSeconds",
+          "enum": [
+            60
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-1",
+      "title": "Reference 1",
+      "op": "enroll",
+      "params": {
+        "agentRef": "test-agent",
+        "buildingRef": "test-studio",
+        "evidenceRef": "test-expired"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "decision",
+          "enum": [
+            "denied"
+          ]
+        },
+        {
+          "path": "profileRef",
+          "enum": [
+            "test-redacted"
+          ]
+        },
+        {
+          "path": "ttlSeconds",
+          "enum": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "title": "Reject unsupported operation",
+      "op": "__invalid__",
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

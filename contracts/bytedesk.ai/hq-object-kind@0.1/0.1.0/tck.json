@@ -1,0 +1,79 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-object-kind@0.1",
+  "version": "0.1.0",
+  "summary": "Reference examples for hq-object-kind",
+  "requiredFeatures": [
+    "define"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "define",
+      "params": {
+        "kind": "test.review-wall",
+        "revision": 1
+      },
+      "result": {
+        "stateSchemaRef": "test-wall-state",
+        "interactionRef": "test-wall-commands",
+        "viewRef": "test-wall-view",
+        "configSchemaRef": "test-wall-options",
+        "compositionRef": "test-wall-slots"
+      },
+      "expectOk": true
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "title": "Reference 0",
+      "op": "define",
+      "params": {
+        "kind": "test.review-wall",
+        "revision": 1
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "stateSchemaRef",
+          "enum": [
+            "test-wall-state"
+          ]
+        },
+        {
+          "path": "interactionRef",
+          "enum": [
+            "test-wall-commands"
+          ]
+        },
+        {
+          "path": "viewRef",
+          "enum": [
+            "test-wall-view"
+          ]
+        },
+        {
+          "path": "configSchemaRef",
+          "enum": [
+            "test-wall-options"
+          ]
+        },
+        {
+          "path": "compositionRef",
+          "enum": [
+            "test-wall-slots"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "title": "Reject unsupported operation",
+      "op": "__invalid__",
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "bytedesk.ai/hq-placement@0.1",
+  "version": "0.1.0",
+  "name": "hq-placement",
+  "summary": "Place a child in a declared slot. The host rejects cycles, conflicting occupancy and cross-tenant placement without a grant.",
+  "namespace": "domain",
+  "spiVersion": "0.2",
+  "cardinality": "singleton",
+  "failMode": "fail-closed",
+  "tags": [
+    "hq-placement"
+  ],
+  "supportedTransports": [
+    "injected",
+    "ipc"
+  ],
+  "features": {
+    "required": [
+      "locate"
+    ],
+    "optional": []
+  },
+  "operations": {
+    "locate": {
+      "required": true,
+      "summary": "Place a child in a declared slot. The host rejects cycles, conflicting occupancy and cross-tenant placement without a grant.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "childRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "parentRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "slotRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "childRef",
+          "parentRef",
+          "revision",
+          "slotRef"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "anchorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "fits": {
+            "type": "boolean"
+          },
+          "positionRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "anchorRef",
+          "fits",
+          "positionRef"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "events": [],
+  "owner": "bytedesk.ai",
+  "status": "experimental",
+  "allowWorkspaceStatic": false
+}

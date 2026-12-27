@@ -1,0 +1,90 @@
+{
+  "id": "bytedesk.ai/hq-scene-motion@0.1",
+  "version": "0.1.0",
+  "name": "hq-scene-motion",
+  "summary": "Choose a local motion clip and an accessible alternative from an approved pack. The render loop stays on the device.",
+  "namespace": "domain",
+  "spiVersion": "0.2",
+  "cardinality": "singleton",
+  "failMode": "fail-closed",
+  "tags": [
+    "hq-scene-motion"
+  ],
+  "supportedTransports": [
+    "injected",
+    "ipc"
+  ],
+  "features": {
+    "required": [
+      "animate"
+    ],
+    "optional": []
+  },
+  "operations": {
+    "animate": {
+      "required": true,
+      "summary": "Choose a local motion clip and an accessible alternative from an approved pack. The render loop stays on the device.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "actorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "cue": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "enum": [
+              "arrive",
+              "depart",
+              "interact",
+              "wait",
+              "work"
+            ]
+          },
+          "reducedMotion": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "actorRef",
+          "cue",
+          "reducedMotion"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "caption": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "clipRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "durationMs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 60000
+          }
+        },
+        "required": [
+          "caption",
+          "clipRef",
+          "durationMs"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "events": [],
+  "owner": "bytedesk.ai",
+  "status": "experimental",
+  "allowWorkspaceStatic": false
+}

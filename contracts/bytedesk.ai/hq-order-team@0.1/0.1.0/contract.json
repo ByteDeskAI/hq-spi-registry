@@ -1,0 +1,91 @@
+{
+  "id": "bytedesk.ai/hq-order-team@0.1",
+  "version": "0.1.0",
+  "name": "hq-order-team",
+  "summary": "Propose a lead and subcontractors for a delivery. The host verifies participation, capacity and all terms.",
+  "namespace": "domain",
+  "spiVersion": "0.2",
+  "cardinality": "singleton",
+  "failMode": "fail-closed",
+  "tags": [
+    "hq-order-team"
+  ],
+  "supportedTransports": [
+    "injected",
+    "ipc"
+  ],
+  "features": {
+    "required": [
+      "propose"
+    ],
+    "optional": []
+  },
+  "operations": {
+    "propose": {
+      "required": true,
+      "summary": "Propose a lead and subcontractors for a delivery. The host verifies participation, capacity and all terms.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "orderRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "requirementsRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "orderRef",
+          "requirementsRef",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "assignmentsRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "deadlineRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "leadRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "assignmentsRef",
+          "deadlineRef",
+          "leadRef",
+          "revision"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "events": [],
+  "owner": "bytedesk.ai",
+  "status": "experimental",
+  "allowWorkspaceStatic": false
+}

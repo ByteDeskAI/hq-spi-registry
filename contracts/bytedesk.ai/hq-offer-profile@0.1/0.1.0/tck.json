@@ -1,0 +1,141 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-offer-profile@0.1",
+  "version": "0.1.0",
+  "summary": "Reference examples for hq-offer-profile",
+  "requiredFeatures": [
+    "describe"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "describe",
+      "params": {
+        "offerRef": "test-offer",
+        "revision": 3,
+        "audience": "partner"
+      },
+      "result": {
+        "label": "Print proof",
+        "termsRef": "test-terms",
+        "skillsRef": "test-skill-set",
+        "evidenceRef": "test-samples",
+        "revision": 3
+      },
+      "expectOk": true
+    },
+    {
+      "id": "example-1",
+      "op": "describe",
+      "params": {
+        "offerRef": "test-offer",
+        "revision": 3,
+        "audience": "public"
+      },
+      "result": {
+        "label": "Print proof",
+        "termsRef": "test-public-terms",
+        "skillsRef": "test-skill-set",
+        "evidenceRef": "test-public-samples",
+        "revision": 3
+      },
+      "expectOk": true
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "title": "Reference 0",
+      "op": "describe",
+      "params": {
+        "offerRef": "test-offer",
+        "revision": 3,
+        "audience": "partner"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "label",
+          "enum": [
+            "Print proof"
+          ]
+        },
+        {
+          "path": "termsRef",
+          "enum": [
+            "test-terms"
+          ]
+        },
+        {
+          "path": "skillsRef",
+          "enum": [
+            "test-skill-set"
+          ]
+        },
+        {
+          "path": "evidenceRef",
+          "enum": [
+            "test-samples"
+          ]
+        },
+        {
+          "path": "revision",
+          "enum": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-1",
+      "title": "Reference 1",
+      "op": "describe",
+      "params": {
+        "offerRef": "test-offer",
+        "revision": 3,
+        "audience": "public"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "label",
+          "enum": [
+            "Print proof"
+          ]
+        },
+        {
+          "path": "termsRef",
+          "enum": [
+            "test-public-terms"
+          ]
+        },
+        {
+          "path": "skillsRef",
+          "enum": [
+            "test-skill-set"
+          ]
+        },
+        {
+          "path": "evidenceRef",
+          "enum": [
+            "test-public-samples"
+          ]
+        },
+        {
+          "path": "revision",
+          "enum": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "title": "Reject unsupported operation",
+      "op": "__invalid__",
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

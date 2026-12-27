@@ -1,0 +1,92 @@
+{
+  "id": "bytedesk.ai/hq-delivery-receipt@0.1",
+  "version": "0.1.0",
+  "name": "hq-delivery-receipt",
+  "summary": "Classify evidence of delivery for a durable outbox. Only the host commits state or schedules a retry.",
+  "namespace": "domain",
+  "spiVersion": "0.2",
+  "cardinality": "singleton",
+  "failMode": "fail-closed",
+  "tags": [
+    "hq-delivery-receipt"
+  ],
+  "supportedTransports": [
+    "injected",
+    "ipc"
+  ],
+  "features": {
+    "required": [
+      "classify"
+    ],
+    "optional": []
+  },
+  "operations": {
+    "classify": {
+      "required": true,
+      "summary": "Classify evidence of delivery for a durable outbox. Only the host commits state or schedules a retry.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "eventRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "taskRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "eventRef",
+          "evidenceRef",
+          "revision",
+          "taskRef"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "state": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "enum": [
+              "received",
+              "duplicate",
+              "stale",
+              "pending",
+              "invalid"
+            ]
+          }
+        },
+        "required": [
+          "revision",
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "events": [],
+  "owner": "bytedesk.ai",
+  "status": "experimental",
+  "allowWorkspaceStatic": false
+}

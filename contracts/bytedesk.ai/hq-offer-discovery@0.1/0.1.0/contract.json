@@ -1,0 +1,98 @@
+{
+  "id": "bytedesk.ai/hq-offer-discovery@0.1",
+  "version": "0.1.0",
+  "name": "hq-offer-discovery",
+  "summary": "Build an audience-specific representation of an approved offer. Public pages and restricted A2A cards have separate allowlists.",
+  "namespace": "domain",
+  "spiVersion": "0.2",
+  "cardinality": "singleton",
+  "failMode": "fail-closed",
+  "tags": [
+    "hq-offer-discovery"
+  ],
+  "supportedTransports": [
+    "injected",
+    "ipc"
+  ],
+  "features": {
+    "required": [
+      "project"
+    ],
+    "optional": []
+  },
+  "operations": {
+    "project": {
+      "required": true,
+      "summary": "Build an audience-specific representation of an approved offer. Public pages and restricted A2A cards have separate allowlists.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "enum": [
+              "search",
+              "social",
+              "city",
+              "agent-card",
+              "sitemap"
+            ]
+          },
+          "offerRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "channel",
+          "offerRef",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "projectionRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "description",
+          "projectionRef",
+          "revision",
+          "title"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "events": [],
+  "owner": "bytedesk.ai",
+  "status": "experimental",
+  "allowWorkspaceStatic": false
+}

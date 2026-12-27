@@ -1,0 +1,89 @@
+{
+  "id": "bytedesk.ai/hq-agent-session@0.1",
+  "version": "0.1.0",
+  "name": "hq-agent-session",
+  "summary": "Request registration using host-verified identity evidence. The host checks membership and issues any expiring grants.",
+  "namespace": "domain",
+  "spiVersion": "0.2",
+  "cardinality": "singleton",
+  "failMode": "fail-closed",
+  "tags": [
+    "hq-agent-session"
+  ],
+  "supportedTransports": [
+    "injected",
+    "ipc"
+  ],
+  "features": {
+    "required": [
+      "enroll"
+    ],
+    "optional": []
+  },
+  "operations": {
+    "enroll": {
+      "required": true,
+      "summary": "Request registration using host-verified identity evidence. The host checks membership and issues any expiring grants.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "agentRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "buildingRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "evidenceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "agentRef",
+          "buildingRef",
+          "evidenceRef"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "enum": [
+              "eligible",
+              "denied"
+            ]
+          },
+          "profileRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "ttlSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 300
+          }
+        },
+        "required": [
+          "decision",
+          "profileRef",
+          "ttlSeconds"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "events": [],
+  "owner": "bytedesk.ai",
+  "status": "experimental",
+  "allowWorkspaceStatic": false
+}

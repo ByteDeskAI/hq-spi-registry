@@ -1,0 +1,91 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-offer-discovery@0.1",
+  "version": "0.1.0",
+  "summary": "Reference examples for hq-offer-discovery",
+  "requiredFeatures": [
+    "project"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "project",
+      "params": {
+        "offerRef": "test-offer",
+        "revision": 3,
+        "channel": "search"
+      },
+      "result": {
+        "title": "Print proof",
+        "description": "Check page size and margins.",
+        "projectionRef": "test-public-listing",
+        "revision": 3
+      },
+      "expectOk": true
+    },
+    {
+      "id": "example-1",
+      "op": "project",
+      "params": {
+        "offerRef": "test-offer",
+        "revision": 3,
+        "channel": "agent-card"
+      },
+      "result": {
+        "title": "Print proof",
+        "description": "Accept a PDF and return a proof.",
+        "projectionRef": "test-card",
+        "revision": 3
+      },
+      "expectOk": true
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "title": "Reference 0",
+      "op": "project",
+      "params": {
+        "offerRef": "test-offer",
+        "revision": 3,
+        "channel": "search"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "revision",
+          "enum": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-1",
+      "title": "Reference 1",
+      "op": "project",
+      "params": {
+        "offerRef": "test-offer",
+        "revision": 3,
+        "channel": "agent-card"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "revision",
+          "enum": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "title": "Reject unsupported operation",
+      "op": "__invalid__",
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

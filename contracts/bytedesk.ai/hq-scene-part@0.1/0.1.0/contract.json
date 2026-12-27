@@ -1,0 +1,109 @@
+{
+  "id": "bytedesk.ai/hq-scene-part@0.1",
+  "version": "0.1.0",
+  "name": "hq-scene-part",
+  "summary": "Select an approved geometry and lighting set for a slot. Geometry, anchors and hit targets use the same coordinate system.",
+  "namespace": "domain",
+  "spiVersion": "0.2",
+  "cardinality": "singleton",
+  "failMode": "fail-closed",
+  "tags": [
+    "hq-scene-part"
+  ],
+  "supportedTransports": [
+    "injected",
+    "ipc"
+  ],
+  "features": {
+    "required": [
+      "resolve"
+    ],
+    "optional": []
+  },
+  "operations": {
+    "resolve": {
+      "required": true,
+      "summary": "Select an approved geometry and lighting set for a slot. Geometry, anchors and hit targets use the same coordinate system.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "anchorRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "objectRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "quality": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "poster"
+            ]
+          }
+        },
+        "required": [
+          "anchorRef",
+          "objectRef",
+          "quality"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "assetRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "boundsRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "fallbackRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "hitTargetRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "lightingRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "assetRef",
+          "boundsRef",
+          "fallbackRef",
+          "hitTargetRef",
+          "label",
+          "lightingRef"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "events": [],
+  "owner": "bytedesk.ai",
+  "status": "experimental",
+  "allowWorkspaceStatic": false
+}

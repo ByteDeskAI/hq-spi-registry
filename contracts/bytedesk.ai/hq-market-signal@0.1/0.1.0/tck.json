@@ -1,0 +1,101 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-market-signal@0.1",
+  "version": "0.1.0",
+  "summary": "Reference examples for hq-market-signal",
+  "requiredFeatures": [
+    "summarize"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "summarize",
+      "params": {
+        "regionRef": "test-city",
+        "periodRef": "test-week",
+        "skill": "print"
+      },
+      "result": {
+        "unserved": 7,
+        "windowRef": "test-week",
+        "publishable": true
+      },
+      "expectOk": true
+    },
+    {
+      "id": "example-1",
+      "op": "summarize",
+      "params": {
+        "regionRef": "test-city",
+        "periodRef": "test-week",
+        "skill": "cutting"
+      },
+      "result": {
+        "unserved": 0,
+        "windowRef": "test-week",
+        "publishable": false
+      },
+      "expectOk": true
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "title": "Reference 0",
+      "op": "summarize",
+      "params": {
+        "regionRef": "test-city",
+        "periodRef": "test-week",
+        "skill": "print"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "windowRef",
+          "enum": [
+            "test-week"
+          ]
+        },
+        {
+          "path": "publishable",
+          "enum": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-1",
+      "title": "Reference 1",
+      "op": "summarize",
+      "params": {
+        "regionRef": "test-city",
+        "periodRef": "test-week",
+        "skill": "cutting"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "windowRef",
+          "enum": [
+            "test-week"
+          ]
+        },
+        {
+          "path": "publishable",
+          "enum": [
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "title": "Reject unsupported operation",
+      "op": "__invalid__",
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

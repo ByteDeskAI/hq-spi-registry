@@ -1,0 +1,117 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-object-migration@0.1",
+  "version": "0.1.0",
+  "summary": "Reference examples for hq-object-migration",
+  "requiredFeatures": [
+    "prepare"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "prepare",
+      "params": {
+        "objectRef": "test-wall",
+        "stateRef": "test-snapshot",
+        "fromRevision": 1,
+        "toRevision": 2
+      },
+      "result": {
+        "candidateRef": "test-migrated",
+        "recoveryRef": "test-backup",
+        "compatible": true
+      },
+      "expectOk": true
+    },
+    {
+      "id": "example-1",
+      "op": "prepare",
+      "params": {
+        "objectRef": "test-wall",
+        "stateRef": "test-snapshot",
+        "fromRevision": 1,
+        "toRevision": 9
+      },
+      "result": {
+        "candidateRef": "test-rejected",
+        "recoveryRef": "test-backup",
+        "compatible": false
+      },
+      "expectOk": true
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "title": "Reference 0",
+      "op": "prepare",
+      "params": {
+        "objectRef": "test-wall",
+        "stateRef": "test-snapshot",
+        "fromRevision": 1,
+        "toRevision": 2
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "candidateRef",
+          "enum": [
+            "test-migrated"
+          ]
+        },
+        {
+          "path": "recoveryRef",
+          "enum": [
+            "test-backup"
+          ]
+        },
+        {
+          "path": "compatible",
+          "enum": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-1",
+      "title": "Reference 1",
+      "op": "prepare",
+      "params": {
+        "objectRef": "test-wall",
+        "stateRef": "test-snapshot",
+        "fromRevision": 1,
+        "toRevision": 9
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "candidateRef",
+          "enum": [
+            "test-rejected"
+          ]
+        },
+        {
+          "path": "recoveryRef",
+          "enum": [
+            "test-backup"
+          ]
+        },
+        {
+          "path": "compatible",
+          "enum": [
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "title": "Reject unsupported operation",
+      "op": "__invalid__",
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

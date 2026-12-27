@@ -1,0 +1,107 @@
+{
+  "id": "bytedesk.ai/hq-workspace-link@0.1",
+  "version": "0.1.0",
+  "name": "hq-workspace-link",
+  "summary": "Resolve a scoped link to one Workspace item. Preserve the user boundary, permission scope and source revision.",
+  "namespace": "domain",
+  "spiVersion": "0.2",
+  "cardinality": "singleton",
+  "failMode": "fail-closed",
+  "tags": [
+    "hq-workspace-link"
+  ],
+  "supportedTransports": [
+    "injected",
+    "ipc"
+  ],
+  "features": {
+    "required": [
+      "resolve"
+    ],
+    "optional": []
+  },
+  "operations": {
+    "resolve": {
+      "required": true,
+      "summary": "Resolve a scoped link to one Workspace item. Preserve the user boundary, permission scope and source revision.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "enum": [
+              "gmail",
+              "docs",
+              "drive",
+              "sheets",
+              "slides",
+              "meet",
+              "calendar",
+              "photos",
+              "contacts"
+            ]
+          },
+          "itemRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "orderRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "app",
+          "itemRef",
+          "orderRef",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "enum": [
+              "preview",
+              "open",
+              "unavailable"
+            ]
+          },
+          "projectionRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "mode",
+          "projectionRef",
+          "revision"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "events": [],
+  "owner": "bytedesk.ai",
+  "status": "experimental",
+  "allowWorkspaceStatic": false
+}

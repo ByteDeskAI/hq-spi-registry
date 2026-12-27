@@ -1,0 +1,67 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-object-state@0.1",
+  "version": "0.1.0",
+  "summary": "Reference examples for hq-object-state",
+  "requiredFeatures": [
+    "project"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "project",
+      "params": {
+        "objectRef": "test-wall",
+        "revision": 4,
+        "audience": "partner"
+      },
+      "result": {
+        "snapshotRef": "test-view-4",
+        "kind": "test.review-wall",
+        "revision": 4
+      },
+      "expectOk": true
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "title": "Reference 0",
+      "op": "project",
+      "params": {
+        "objectRef": "test-wall",
+        "revision": 4,
+        "audience": "partner"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "snapshotRef",
+          "enum": [
+            "test-view-4"
+          ]
+        },
+        {
+          "path": "kind",
+          "enum": [
+            "test.review-wall"
+          ]
+        },
+        {
+          "path": "revision",
+          "enum": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "title": "Reject unsupported operation",
+      "op": "__invalid__",
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

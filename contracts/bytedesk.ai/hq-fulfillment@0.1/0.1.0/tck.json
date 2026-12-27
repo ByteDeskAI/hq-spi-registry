@@ -1,0 +1,117 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-fulfillment@0.1",
+  "version": "0.1.0",
+  "summary": "Reference examples for hq-fulfillment",
+  "requiredFeatures": [
+    "reconcile"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "reconcile",
+      "params": {
+        "orderRef": "test-order",
+        "revision": 4,
+        "requestRef": "test-purchase",
+        "receiptRef": "test-receipt"
+      },
+      "result": {
+        "state": "shipped",
+        "evidenceRef": "test-tracking",
+        "revision": 4
+      },
+      "expectOk": true
+    },
+    {
+      "id": "example-1",
+      "op": "reconcile",
+      "params": {
+        "orderRef": "test-order",
+        "revision": 4,
+        "requestRef": "test-purchase",
+        "receiptRef": "test-unclear"
+      },
+      "result": {
+        "state": "unknown",
+        "evidenceRef": "test-unconfirmed",
+        "revision": 4
+      },
+      "expectOk": true
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "title": "Reference 0",
+      "op": "reconcile",
+      "params": {
+        "orderRef": "test-order",
+        "revision": 4,
+        "requestRef": "test-purchase",
+        "receiptRef": "test-receipt"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "state",
+          "enum": [
+            "shipped"
+          ]
+        },
+        {
+          "path": "evidenceRef",
+          "enum": [
+            "test-tracking"
+          ]
+        },
+        {
+          "path": "revision",
+          "enum": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-1",
+      "title": "Reference 1",
+      "op": "reconcile",
+      "params": {
+        "orderRef": "test-order",
+        "revision": 4,
+        "requestRef": "test-purchase",
+        "receiptRef": "test-unclear"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "state",
+          "enum": [
+            "unknown"
+          ]
+        },
+        {
+          "path": "evidenceRef",
+          "enum": [
+            "test-unconfirmed"
+          ]
+        },
+        {
+          "path": "revision",
+          "enum": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsupported",
+      "title": "Reject unsupported operation",
+      "op": "__invalid__",
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}
