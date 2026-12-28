@@ -1,0 +1,75 @@
+{
+  "id": "bytedesk.ai/hq-generative-pack@0.1",
+  "version": "0.1.0",
+  "name": "hq-generative-pack",
+  "summary": "Select a read-only view for a known intent. The host controls the registered components and data sources.",
+  "namespace": "domain",
+  "spiVersion": "0.2",
+  "cardinality": "singleton",
+  "failMode": "fail-closed",
+  "tags": [
+    "hq-generative-pack"
+  ],
+  "supportedTransports": [
+    "injected"
+  ],
+  "features": {
+    "required": [
+      "describe"
+    ],
+    "optional": []
+  },
+  "operations": {
+    "describe": {
+      "required": true,
+      "summary": "Select a read-only view for a known intent. The host controls the registered components and data sources.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "intent": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "enum": [
+              "evidence",
+              "goal",
+              "follow",
+              "review",
+              "prepare",
+              "discover"
+            ]
+          }
+        },
+        "required": [
+          "intent"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "enum": [
+              "release",
+              "session",
+              "briefing",
+              "services",
+              "decisions"
+            ]
+          }
+        },
+        "required": [
+          "view"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "events": [],
+  "owner": "bytedesk.ai",
+  "status": "experimental",
+  "allowWorkspaceStatic": false
+}

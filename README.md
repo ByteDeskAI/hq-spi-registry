@@ -1,6 +1,6 @@
 # ByteDeskAI Harness SPI Registry
 
-This is a developer preview of 27 extension contracts for ByteDesk HQ. Each contract comes with synthetic examples and a conformance suite (TCK). All extensions use the experimental 0.1 channel, revision 0.1.0. No provider is bundled or certified. The address in the manifest is a proposed publishing address.
+This is a developer preview of 32 extension contracts for ByteDesk HQ. Each contract comes with synthetic examples and a conformance suite (TCK). All extensions use the experimental 0.1 channel, revision 0.1.0. No provider is bundled or certified. The address in the manifest is a proposed publishing address.
 
 Use these definitions to design an alternative implementation. A renderer can turn the same authorized object into a desktop panel, a 3D scene or a keyboard-accessible view. A service matcher can change how an order finds a partner. Neither implementation controls who may read a file, send a quote or accept a job.
 

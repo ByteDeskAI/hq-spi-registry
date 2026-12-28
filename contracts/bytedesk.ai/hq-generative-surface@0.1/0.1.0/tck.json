@@ -1,0 +1,81 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-generative-surface@0.1",
+  "version": "0.1.0",
+  "summary": "Synthetic checks for hq-generative-surface",
+  "requiredFeatures": [
+    "compose"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "compose",
+      "params": {
+        "view": "release",
+        "compact": false
+      },
+      "result": {
+        "sections": [
+          "checks",
+          "source"
+        ]
+      }
+    },
+    {
+      "id": "example-1",
+      "op": "compose",
+      "params": {
+        "view": "session",
+        "compact": true
+      },
+      "result": {
+        "sections": [
+          "team"
+        ]
+      }
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "op": "compose",
+      "title": "Example example-0",
+      "params": {
+        "view": "release",
+        "compact": false
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "sections",
+          "type": "array"
+        }
+      ]
+    },
+    {
+      "id": "example-1",
+      "op": "compose",
+      "title": "Example example-1",
+      "params": {
+        "view": "session",
+        "compact": true
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "sections",
+          "type": "array"
+        }
+      ]
+    },
+    {
+      "id": "unknown-op",
+      "title": "Refuse unknown operations",
+      "op": "__tck_nonexistent_op__",
+      "params": {},
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

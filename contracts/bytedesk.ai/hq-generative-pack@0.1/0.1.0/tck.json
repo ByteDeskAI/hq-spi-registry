@@ -1,0 +1,76 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-generative-pack@0.1",
+  "version": "0.1.0",
+  "summary": "Synthetic checks for hq-generative-pack",
+  "requiredFeatures": [
+    "describe"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "describe",
+      "params": {
+        "intent": "evidence"
+      },
+      "result": {
+        "view": "release"
+      }
+    },
+    {
+      "id": "example-1",
+      "op": "describe",
+      "params": {
+        "intent": "prepare"
+      },
+      "result": {
+        "view": "briefing"
+      }
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "op": "describe",
+      "title": "Example example-0",
+      "params": {
+        "intent": "evidence"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "view",
+          "enum": [
+            "release"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-1",
+      "op": "describe",
+      "title": "Example example-1",
+      "params": {
+        "intent": "prepare"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "view",
+          "enum": [
+            "briefing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unknown-op",
+      "title": "Refuse unknown operations",
+      "op": "__tck_nonexistent_op__",
+      "params": {},
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

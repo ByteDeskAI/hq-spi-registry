@@ -1,0 +1,115 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-generative-stream@0.1",
+  "version": "0.1.0",
+  "summary": "Synthetic checks for hq-generative-stream",
+  "requiredFeatures": [
+    "advance"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "advance",
+      "params": {
+        "current": 2,
+        "incoming": 3,
+        "authorized": true
+      },
+      "result": {
+        "decision": "apply"
+      }
+    },
+    {
+      "id": "example-1",
+      "op": "advance",
+      "params": {
+        "current": 3,
+        "incoming": 2,
+        "authorized": true
+      },
+      "result": {
+        "decision": "ignore"
+      }
+    },
+    {
+      "id": "example-2",
+      "op": "advance",
+      "params": {
+        "current": 3,
+        "incoming": 4,
+        "authorized": false
+      },
+      "result": {
+        "decision": "clear"
+      }
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "op": "advance",
+      "title": "Example example-0",
+      "params": {
+        "current": 2,
+        "incoming": 3,
+        "authorized": true
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "decision",
+          "enum": [
+            "apply"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-1",
+      "op": "advance",
+      "title": "Example example-1",
+      "params": {
+        "current": 3,
+        "incoming": 2,
+        "authorized": true
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "decision",
+          "enum": [
+            "ignore"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-2",
+      "op": "advance",
+      "title": "Example example-2",
+      "params": {
+        "current": 3,
+        "incoming": 4,
+        "authorized": false
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "decision",
+          "enum": [
+            "clear"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unknown-op",
+      "title": "Refuse unknown operations",
+      "op": "__tck_nonexistent_op__",
+      "params": {},
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

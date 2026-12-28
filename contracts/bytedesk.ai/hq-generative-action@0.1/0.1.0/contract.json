@@ -1,0 +1,83 @@
+{
+  "id": "bytedesk.ai/hq-generative-action@0.1",
+  "version": "0.1.0",
+  "name": "hq-generative-action",
+  "summary": "Propose navigation to a known host destination. Only the host can authorize access or commit a change.",
+  "namespace": "domain",
+  "spiVersion": "0.2",
+  "cardinality": "singleton",
+  "failMode": "fail-closed",
+  "tags": [
+    "hq-generative-action"
+  ],
+  "supportedTransports": [
+    "injected"
+  ],
+  "features": {
+    "required": [
+      "resolve"
+    ],
+    "optional": []
+  },
+  "operations": {
+    "resolve": {
+      "required": true,
+      "summary": "Propose navigation to a known host destination. Only the host can authorize access or commit a change.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "enum": [
+              "release",
+              "session",
+              "briefing",
+              "services",
+              "decisions"
+            ]
+          },
+          "destination": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "enum": [
+              "release",
+              "team",
+              "tickets",
+              "drive",
+              "calendar",
+              "mail",
+              "agents",
+              "needs",
+              "messages",
+              "activity"
+            ]
+          }
+        },
+        "required": [
+          "view",
+          "destination"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "allowed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "allowed"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "events": [],
+  "owner": "bytedesk.ai",
+  "status": "experimental",
+  "allowWorkspaceStatic": false
+}
