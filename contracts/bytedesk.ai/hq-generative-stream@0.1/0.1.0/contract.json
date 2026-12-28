@@ -1,0 +1,75 @@
+{
+  "id": "bytedesk.ai/hq-generative-stream@0.1",
+  "version": "0.1.0",
+  "name": "hq-generative-stream",
+  "summary": "Decide whether an ordered snapshot is newer within a single authorized subscription. Invalidate when access ends.",
+  "namespace": "domain",
+  "spiVersion": "0.2",
+  "cardinality": "singleton",
+  "failMode": "fail-closed",
+  "tags": [
+    "hq-generative-stream"
+  ],
+  "supportedTransports": [
+    "injected"
+  ],
+  "features": {
+    "required": [
+      "advance"
+    ],
+    "optional": []
+  },
+  "operations": {
+    "advance": {
+      "required": true,
+      "summary": "Decide whether an ordered snapshot is newer within a single authorized subscription. Invalidate when access ends.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "current": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "incoming": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "authorized": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "current",
+          "incoming",
+          "authorized"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "enum": [
+              "apply",
+              "ignore",
+              "clear"
+            ]
+          }
+        },
+        "required": [
+          "decision"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "events": [],
+  "owner": "bytedesk.ai",
+  "status": "experimental",
+  "allowWorkspaceStatic": false
+}

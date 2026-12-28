@@ -1,0 +1,132 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-generative-provider@0.1",
+  "version": "0.1.0",
+  "summary": "Synthetic checks for hq-generative-provider",
+  "requiredFeatures": [
+    "read"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "read",
+      "params": {
+        "source": "deployment"
+      },
+      "result": {
+        "state": "verified",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "run": 9,
+        "attempt": 1,
+        "verifiedAt": 12000
+      }
+    },
+    {
+      "id": "example-1",
+      "op": "read",
+      "params": {
+        "source": "deployment"
+      },
+      "result": {
+        "state": "unavailable",
+        "revision": "",
+        "run": 0,
+        "attempt": 0,
+        "verifiedAt": 0
+      }
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "op": "read",
+      "title": "Example example-0",
+      "params": {
+        "source": "deployment"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "state",
+          "enum": [
+            "verified"
+          ]
+        },
+        {
+          "path": "revision",
+          "enum": [
+            "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ]
+        },
+        {
+          "path": "run",
+          "enum": [
+            9
+          ]
+        },
+        {
+          "path": "attempt",
+          "enum": [
+            1
+          ]
+        },
+        {
+          "path": "verifiedAt",
+          "enum": [
+            12000
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-1",
+      "op": "read",
+      "title": "Example example-1",
+      "params": {
+        "source": "deployment"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "state",
+          "enum": [
+            "unavailable"
+          ]
+        },
+        {
+          "path": "revision",
+          "enum": [
+            ""
+          ]
+        },
+        {
+          "path": "run",
+          "enum": [
+            0
+          ]
+        },
+        {
+          "path": "attempt",
+          "enum": [
+            0
+          ]
+        },
+        {
+          "path": "verifiedAt",
+          "enum": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unknown-op",
+      "title": "Refuse unknown operations",
+      "op": "__tck_nonexistent_op__",
+      "params": {},
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}

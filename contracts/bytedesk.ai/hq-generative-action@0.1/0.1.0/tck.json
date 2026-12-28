@@ -1,0 +1,80 @@
+{
+  "spiVersion": "0.2",
+  "contract": "bytedesk.ai/hq-generative-action@0.1",
+  "version": "0.1.0",
+  "summary": "Synthetic checks for hq-generative-action",
+  "requiredFeatures": [
+    "resolve"
+  ],
+  "fixtures": [
+    {
+      "id": "example-0",
+      "op": "resolve",
+      "params": {
+        "view": "briefing",
+        "destination": "calendar"
+      },
+      "result": {
+        "allowed": true
+      }
+    },
+    {
+      "id": "example-1",
+      "op": "resolve",
+      "params": {
+        "view": "release",
+        "destination": "mail"
+      },
+      "result": {
+        "allowed": false
+      }
+    }
+  ],
+  "validateOutputSchema": true,
+  "checks": [
+    {
+      "id": "example-0",
+      "op": "resolve",
+      "title": "Example example-0",
+      "params": {
+        "view": "briefing",
+        "destination": "calendar"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "allowed",
+          "enum": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-1",
+      "op": "resolve",
+      "title": "Example example-1",
+      "params": {
+        "view": "release",
+        "destination": "mail"
+      },
+      "expectOk": true,
+      "assertions": [
+        {
+          "path": "allowed",
+          "enum": [
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unknown-op",
+      "title": "Refuse unknown operations",
+      "op": "__tck_nonexistent_op__",
+      "params": {},
+      "expectOk": false,
+      "expectErrorCode": "UNSUPPORTED_OP"
+    }
+  ]
+}
